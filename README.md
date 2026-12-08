@@ -22,13 +22,13 @@ dsh plugin --profile <profile> add --allow-build=onnxruntime-node github:qimings
 
 ```sh
 dsh plugin --profile <profile> add --allow-build=onnxruntime-node \
-  https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases/download/v1.0.1/dsh-memory-nebula-xbh-1.0.1.tgz
+  https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases/download/v1.0.2/dsh-memory-nebula-xbh-1.0.2.tgz
 ```
 
 或者用已经下载到本地的文件：
 
 ```sh
-dsh plugin --profile <profile> add --allow-build=onnxruntime-node "file:E:/下载/dsh-memory-nebula-xbh-1.0.1.tgz"
+dsh plugin --profile <profile> add --allow-build=onnxruntime-node "file:E:/下载/dsh-memory-nebula-xbh-1.0.2.tgz"
 ```
 
 `--allow-build=onnxruntime-node` 不能省。pnpm 10/11 默认不执行依赖的构建脚本，省掉会报 `ERR_PNPM_IGNORED_BUILDS`，插件装一半但不会注册。
