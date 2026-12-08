@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-nebula-xbh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "星忆 · Memory Nebula：DSH 本地向量记忆插件（混合检索、3D 星图、归档与维护）",
   "license": "MIT",
   "type": "module",
@@ -47,6 +47,11 @@
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
   },
   "dependencies": {
     "onnxruntime-node": "^1.31.1"

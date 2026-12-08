@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-08
+
+- 去掉 `lib/index.js` 里遗留的临时诊断钩子（原先会往数据目录写 `tools-error.log`）。
+- `@deepseek-ai/dsh-tools` 标为 optional peer，安装时不再报 peer dependency 警告。
+- README 补上 pnpm 前置条件与网络说明。
+
 ## 1.0.0 — 2026-12-07
 
 - 首个 GitHub 发行版，功能与本机 `memory-nebula` 插件一致。
