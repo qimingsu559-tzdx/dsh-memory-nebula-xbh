@@ -10,7 +10,17 @@
 
 安装过程要能访问 GitHub 和 npm registry；国内网络先挂代理，或者把 registry 指向镜像（DSH 的启动脚本默认就用 `registry.npmmirror.com`）。
 
-### 方式一：直接从仓库装
+### 在 DSH 界面里装
+
+打开「插件 → 添加插件」，把仓库地址原样粘进去：
+
+```
+https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh
+```
+
+点安装。中途如果弹出构建脚本审批（`onnxruntime-node` 需要跑 postinstall 下载原生库），要选允许；拒绝的话包会装上，但向量检索用不了。装完重启 DSH。
+
+### 方式一：命令行，直接从仓库装
 
 ```sh
 dsh plugin --profile <profile> add --allow-build=onnxruntime-node github:qimingsu559-tzdx/dsh-memory-nebula-xbh
@@ -22,13 +32,13 @@ dsh plugin --profile <profile> add --allow-build=onnxruntime-node github:qimings
 
 ```sh
 dsh plugin --profile <profile> add --allow-build=onnxruntime-node \
-  https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases/download/v1.0.2/dsh-memory-nebula-xbh-1.0.2.tgz
+  https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases/download/v1.0.3/dsh-memory-nebula-xbh-1.0.3.tgz
 ```
 
 或者用已经下载到本地的文件：
 
 ```sh
-dsh plugin --profile <profile> add --allow-build=onnxruntime-node "file:E:/下载/dsh-memory-nebula-xbh-1.0.2.tgz"
+dsh plugin --profile <profile> add --allow-build=onnxruntime-node "file:E:/下载/dsh-memory-nebula-xbh-1.0.3.tgz"
 ```
 
 `--allow-build=onnxruntime-node` 不能省。pnpm 10/11 默认不执行依赖的构建脚本，省掉会报 `ERR_PNPM_IGNORED_BUILDS`，插件装一半但不会注册。
