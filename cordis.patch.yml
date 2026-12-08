@@ -1,0 +1,5 @@
+# dsh-memory-nebula bundle layer：由 `dsh plugin add` 挂载，profile 得到这一行。
+# id 同时是浏览器侧设置命名空间与 Host 路由契约的一部分，改名会孤儿化对应卡片。
+- insert:
+    - id: memory-nebula
+      name: dsh-memory-nebula-xbh

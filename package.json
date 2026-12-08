@@ -1,0 +1,54 @@
+{
+  "name": "dsh-memory-nebula-xbh",
+  "version": "1.0.0",
+  "description": "星忆 · Memory Nebula：DSH 本地向量记忆插件（混合检索、3D 星图、归档与维护）",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "dsh-plugin.json",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "memory",
+    "vector-search",
+    "starmap",
+    "local-first"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh.git"
+  },
+  "homepage": "https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh#readme",
+  "bugs": {
+    "url": "https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.31.1"
+  }
+}
