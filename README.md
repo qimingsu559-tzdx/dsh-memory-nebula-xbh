@@ -8,37 +8,45 @@
 
 前置：已安装 DSH，Node.js ≥ 24，还要有一个能用的 `pnpm` —— `dsh plugin` 会把参数原样转给 pnpm，PATH 里找不到 pnpm 会直接报 `'pnpm' is not recognized`。没装的话先 `npm i -g pnpm`。
 
-安装过程要能访问 GitHub 和 npm registry；国内网络先挂代理，或者把 registry 指向镜像（DSH 的启动脚本默认就用 `registry.npmmirror.com`）。
+安装要能访问 npm registry；只有从 GitHub 装才需要访问 GitHub。国内网络可以先把 registry 指向镜像（DSH 的启动脚本默认就用 `registry.npmmirror.com`）。
 
-### 在 DSH 界面里装
+### 在 DSH 界面里装（推荐）
 
-打开「插件 → 添加插件」，把仓库地址原样粘进去：
+打开「插件 → 添加插件」，输入包名：
 
 ```
-https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh
+dsh-memory-nebula-xbh
 ```
 
-点安装。中途如果弹出构建脚本审批（`onnxruntime-node` 需要跑 postinstall 下载原生库），要选允许；拒绝的话包会装上，但向量检索用不了。装完重启 DSH。
+安装源用默认的 npm 官方源，或者切中国大陆镜像都行。点安装。中途如果弹出构建脚本审批（`onnxruntime-node` 需要跑 postinstall 下载原生库），要选允许；拒绝的话包会装上，但向量检索用不了。装完重启 DSH。
 
-### 方式一：命令行，直接从仓库装
+### 命令行
+
+```sh
+dsh plugin --profile <profile> add --allow-build=onnxruntime-node dsh-memory-nebula-xbh
+```
+
+想跟最新提交而不是 npm 上的发行版，把包名换成仓库地址：
 
 ```sh
 dsh plugin --profile <profile> add --allow-build=onnxruntime-node github:qimingsu559-tzdx/dsh-memory-nebula-xbh
 ```
 
-### 方式二：下 Release 里的 tgz
+这条要能访问 GitHub；连不上就用上面 npm 包名那条。
+
+### 离线包
 
 到 [Releases](https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases) 下载最新的 `dsh-memory-nebula-xbh-<version>.tgz`，然后用 URL：
 
 ```sh
 dsh plugin --profile <profile> add --allow-build=onnxruntime-node \
-  https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases/download/v1.0.3/dsh-memory-nebula-xbh-1.0.3.tgz
+  https://github.com/qimingsu559-tzdx/dsh-memory-nebula-xbh/releases/download/v1.0.4/dsh-memory-nebula-xbh-1.0.4.tgz
 ```
 
 或者用已经下载到本地的文件：
 
 ```sh
-dsh plugin --profile <profile> add --allow-build=onnxruntime-node "file:E:/下载/dsh-memory-nebula-xbh-1.0.3.tgz"
+dsh plugin --profile <profile> add --allow-build=onnxruntime-node "file:E:/下载/dsh-memory-nebula-xbh-1.0.4.tgz"
 ```
 
 `--allow-build=onnxruntime-node` 不能省。pnpm 10/11 默认不执行依赖的构建脚本，省掉会报 `ERR_PNPM_IGNORED_BUILDS`，插件装一半但不会注册。

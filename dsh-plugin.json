@@ -3,7 +3,7 @@
   "manifestVersion": "0.15",
   "id": "dsh-memory-nebula",
   "name": "dsh-memory-nebula-xbh",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "MIT",
   "description": "星忆 · Memory Nebula：DSH 记忆插件重构（本地向量检索 + 记忆档案馆）",
   "facets": {
